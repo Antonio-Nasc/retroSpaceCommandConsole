@@ -1,5 +1,6 @@
 /* Aetheria Terminal CSS Design System */
 @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
 
 :root {
   /* Color Palette - Solar Phosphor Amber & Deep Space Obsidian */
@@ -27,11 +28,13 @@
 }
 
 /* System Base Resets */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  cursor: crosshair !important; /* Retro military cursor */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: crosshair !important; /* Retro military cursor */
+  }
 }
 
 body {
