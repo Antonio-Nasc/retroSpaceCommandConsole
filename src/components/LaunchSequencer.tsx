@@ -53,6 +53,31 @@ export default function LaunchSequencer() {
     playBeep(523.25, 0.4); // C5
   };
 
+  // Flight simulation loops
+  const startFlight = () => {
+    let tick = 0;
+    flightTimerRef.current = setInterval(() => {
+      tick++;
+      setFlightData(prev => {
+        if (prev.fuel <= 0.5) {
+          clearInterval(flightTimerRef.current!);
+          addLog('ORBITAL INSERTION COMPLETED successfully. MISSION STABLE.');
+          return { altitude: 185.0, velocity: 7.8, fuel: 0 };
+        }
+
+        const newAlt = parseFloat((prev.altitude + prev.velocity * 0.5 + 0.1).toFixed(2));
+        const newVel = parseFloat((prev.velocity + 0.18).toFixed(3));
+        const newFuel = Math.max(0, prev.fuel - 2);
+
+        if (tick % 4 === 0) {
+          addLog(`TELEMETRY RE-FEED: ALTITUDE ${newAlt} KM | VELOCITY ${newVel} KM/S`);
+        }
+
+        return { altitude: newAlt, velocity: newVel, fuel: newFuel };
+      });
+    }, 200);
+  };
+
   // Countdown timer effect
   useEffect(() => {
     if (sequenceState === 'countdown') {
@@ -88,31 +113,6 @@ export default function LaunchSequencer() {
       if (countdownTimerRef.current) clearInterval(countdownTimerRef.current);
     };
   }, [sequenceState]);
-
-  // Flight simulation loops
-  const startFlight = () => {
-    let tick = 0;
-    flightTimerRef.current = setInterval(() => {
-      tick++;
-      setFlightData(prev => {
-        if (prev.fuel <= 0.5) {
-          clearInterval(flightTimerRef.current!);
-          addLog('ORBITAL INSERTION COMPLETED successfully. MISSION STABLE.');
-          return { altitude: 185.0, velocity: 7.8, fuel: 0 };
-        }
-
-        const newAlt = parseFloat((prev.altitude + prev.velocity * 0.5 + 0.1).toFixed(2));
-        const newVel = parseFloat((prev.velocity + 0.18).toFixed(3));
-        const newFuel = Math.max(0, prev.fuel - 2);
-
-        if (tick % 4 === 0) {
-          addLog(`TELEMETRY RE-FEED: ALTITUDE ${newAlt} KM | VELOCITY ${newVel} KM/S`);
-        }
-
-        return { altitude: newAlt, velocity: newVel, fuel: newFuel };
-      });
-    }, 200);
-  };
 
   // Abort systems
   const abortLaunch = () => {

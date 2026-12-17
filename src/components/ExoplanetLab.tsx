@@ -28,7 +28,7 @@ export default function ExoplanetLab() {
   const [activePreset, setActivePreset] = useState(1);
 
   // Play click sound on interactive state changes
-  const updatePlanet = (field: keyof ExoplanetData, value: any) => {
+  const updatePlanet = <K extends keyof ExoplanetData>(field: K, value: ExoplanetData[K]) => {
     playClick();
     setPlanet(prev => ({ ...prev, [field]: value }));
   };
@@ -204,7 +204,7 @@ export default function ExoplanetLab() {
               <label className="text-xs text-amber-600 tracking-wider">SYSTEM STAR CLASSIFICATION</label>
               <select
                 value={planet.starType}
-                onChange={(e) => updatePlanet('starType', e.target.value)}
+                onChange={(e) => updatePlanet('starType', e.target.value as ExoplanetData['starType'])}
                 className="bg-black border border-amber-800 text-amber-500 px-3 py-1 font-mono text-sm outline-none focus:border-amber-500 rounded-sm"
               >
                 <option value="red_dwarf">Class M (Red Dwarf) ~3000K</option>
@@ -218,7 +218,7 @@ export default function ExoplanetLab() {
               <label className="text-xs text-amber-600 tracking-wider">ATMOSPHERE COMPOSITION</label>
               <select
                 value={planet.atmosphere}
-                onChange={(e) => updatePlanet('atmosphere', e.target.value)}
+                onChange={(e) => updatePlanet('atmosphere', e.target.value as ExoplanetData['atmosphere'])}
                 className="bg-black border border-amber-800 text-amber-500 px-3 py-1 font-mono text-sm outline-none focus:border-amber-500 rounded-sm"
               >
                 <option value="none">No Atmosphere (Albedo 0.12)</option>

@@ -23,6 +23,12 @@ export default function SpaceWeather({ redAlert, setRedAlert }: SpaceWeatherProp
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dataPointsRef = useRef<number[]>(Array(30).fill(15)); // Keep chart history
 
+  const addLog = (msg: string) => {
+    const now = new Date();
+    const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+    setAlertLogs(prev => [`[${timeStr}] ${msg}`, ...prev.slice(0, 8)]);
+  };
+
   // CME Simulation effect
   useEffect(() => {
     // Dynamically adjust baseline telemetry based on CME slider
@@ -75,12 +81,6 @@ export default function SpaceWeather({ redAlert, setRedAlert }: SpaceWeatherProp
     stopAlarm();
     setCmeSeverity(45); // Lower severity
     addLog('RED ALERT ACKNOWLEDGED & DISMISSED BY OPERATOR.');
-  };
-
-  const addLog = (msg: string) => {
-    const now = new Date();
-    const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
-    setAlertLogs(prev => [`[${timeStr}] ${msg}`, ...prev.slice(0, 8)]);
   };
 
   // Draw chart onto canvas
